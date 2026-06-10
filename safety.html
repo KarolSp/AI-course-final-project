@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f2027" />
+  <title>Safety — Peaks of Myanmar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="brand">
+      <a href="index.html" style="display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none;">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 48" width="40" height="30">
+            <polygon points="2,46 18,20 26,32 38,8 50,28 62,46" fill="#fff" opacity="0.95"/>
+            <polygon points="14,46 22,32 30,46" fill="#cfe9ff" opacity="0.85"/>
+            <polygon points="34,46 42,28 50,46" fill="#cfe9ff" opacity="0.85"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="site.title">Peaks of Myanmar</h1>
+          <p class="tagline" data-i18n="site.tagline">The hiker's guide to the Union's highest summits</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="lang-switch" id="langSwitch" aria-label="Language"></div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="peaks.html" data-i18n="nav.peaks">Peaks</a>
+      <a href="map.html" data-i18n="nav.map">Map</a>
+      <a href="weather.html" data-i18n="nav.weather">Weather</a>
+      <a href="trails.html" data-i18n="nav.trails">Trails</a>
+      <a href="toolkit.html" data-i18n="nav.toolkit">Toolkit</a>
+      <a href="safety.html" class="active" data-i18n="nav.safety">Safety</a>
+      <a href="gear.html" data-i18n="nav.gear">Gear</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="safety.title">Safety &amp; Permits</h2>
+        <p data-i18n="safety.subtitle">Myanmar's high mountains demand respect. Read these before you go.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h3 data-i18n="safety.permits.title">🪪 Permits</h3>
+          <p data-i18n="safety.permits.text">Foreign hikers heading to Kachin State, Putao or the Hkakabo Razi region need permits from the Ministry of Hotels & Tourism plus a registered guide. Allow 4–6 weeks for processing.</p>
+          <div class="card-links">
+            <a href="https://en.wikipedia.org/wiki/Tourism_in_Myanmar" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.permits.link1">Tourism in Myanmar (overview)</span> ↗</a>
+            <a href="https://en.wikipedia.org/wiki/Hkakabo_Razi" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.permits.link2">Hkakabo Razi expedition history</span> ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3 data-i18n="safety.seasons.title">🌧 Seasons</h3>
+          <p data-i18n="safety.seasons.text">Best window: October to March (dry season). Monsoon (May–Sept) brings landslides on northern trails and leeches in lowland forest. Above 4,000m, expect snow Nov–Feb.</p>
+          <div class="card-links">
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.seasons.link1">Open-Meteo forecast</span> ↗</a>
+            <a href="https://en.wikipedia.org/wiki/Climate_of_Myanmar" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.seasons.link2">Climate of Myanmar</span> ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3 data-i18n="safety.altitude.title">⛑ Altitude</h3>
+          <p data-i18n="safety.altitude.text">Acclimatise above 2,500m. Build in rest days every 800m of ascent. Carry Diamox, a SpO₂ monitor and recognise early HACE/HAPE signs: confusion, ataxia, pink frothy cough.</p>
+          <div class="card-links">
+            <a href="https://en.wikipedia.org/wiki/Altitude_sickness" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.altitude.link1">Altitude sickness</span> ↗</a>
+            <a href="https://en.wikipedia.org/wiki/High-altitude_pulmonary_edema" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.altitude.link2">HAPE — signs &amp; treatment</span> ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3 data-i18n="safety.comms.title">📡 Communication</h3>
+          <p data-i18n="safety.comms.text">Mobile coverage ends past Putao. Carry a satellite messenger (Garmin inReach / Zoleo). Register your itinerary with the Myanmar Mountaineering Federation before departure.</p>
+          <div class="card-links">
+            <a href="https://www.garmin.com/" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.comms.link1">Garmin (inReach)</span> ↗</a>
+            <a href="https://www.zoleo.com/" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.comms.link2">Zoleo</span> ↗</a>
+            <a href="https://en.wikipedia.org/wiki/Satellite_phone" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.comms.link3">Satellite communicator overview</span> ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3 data-i18n="safety.health.title">🦟 Health</h3>
+          <p data-i18n="safety.health.text">Malaria is present below 1,500m in border regions. Bring DEET, anti-malarials, and ensure Japanese encephalitis, typhoid and Hep A vaccinations are current.</p>
+          <div class="card-links">
+            <a href="https://www.who.int/" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.health.link1">World Health Organization</span> ↗</a>
+            <a href="https://en.wikipedia.org/wiki/Malaria" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.health.link2">Malaria — symptoms &amp; prevention</span> ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3 data-i18n="safety.wildlife.title">🐅 Wildlife</h3>
+          <p data-i18n="safety.wildlife.text">Kachin forests host clouded leopards, sun bears and king cobras. Store food in odour-proof bags, never leave the trail at dusk, and keep at least 100m from any megafauna.</p>
+          <div class="card-links">
+            <a href="https://www.iucnredlist.org/" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.wildlife.link1">IUCN Red List</span> ↗</a>
+            <a href="https://en.wikipedia.org/wiki/Wildlife_of_Myanmar" target="_blank" rel="noopener" class="card-link"><span data-i18n="safety.wildlife.link2">Wildlife of Myanmar</span> ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-i18n="site.title">Peaks of Myanmar</span></p>
+    <a href="index.html" class="back-top" data-i18n="nav.home">← Home</a>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

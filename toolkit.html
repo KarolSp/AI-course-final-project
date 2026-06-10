@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f2027" />
+  <title>Toolkit — Peaks of Myanmar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="brand">
+      <a href="index.html" style="display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none;">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 48" width="40" height="30">
+            <polygon points="2,46 18,20 26,32 38,8 50,28 62,46" fill="#fff" opacity="0.95"/>
+            <polygon points="14,46 22,32 30,46" fill="#cfe9ff" opacity="0.85"/>
+            <polygon points="34,46 42,28 50,46" fill="#cfe9ff" opacity="0.85"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 data-i18n="site.title">Peaks of Myanmar</h1>
+          <p class="tagline" data-i18n="site.tagline">The hiker's guide to the Union's highest summits</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="lang-switch" id="langSwitch" aria-label="Language"></div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="peaks.html" data-i18n="nav.peaks">Peaks</a>
+      <a href="map.html" data-i18n="nav.map">Map</a>
+      <a href="weather.html" data-i18n="nav.weather">Weather</a>
+      <a href="trails.html" data-i18n="nav.trails">Trails</a>
+      <a href="toolkit.html" class="active" data-i18n="nav.toolkit">Toolkit</a>
+      <a href="safety.html" data-i18n="nav.safety">Safety</a>
+      <a href="gear.html" data-i18n="nav.gear">Gear</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="toolkit.title">Hiker's Toolkit</h2>
+        <p data-i18n="toolkit.subtitle">Pre-departure planning tools and on-trail references.</p>
+      </div>
+
+      <div class="toolkit-tabs" role="tablist">
+        <button class="tool-tab active" data-tab="sun"      role="tab"><span data-i18n="toolkit.tab.sun">☀ Sun &amp; Moon</span></button>
+        <button class="tool-tab"        data-tab="pace"     role="tab"><span data-i18n="toolkit.tab.pace">⏱ Pace</span></button>
+        <button class="tool-tab"        data-tab="compass"  role="tab"><span data-i18n="toolkit.tab.compass">🧭 Compass</span></button>
+        <button class="tool-tab"        data-tab="convert"  role="tab"><span data-i18n="toolkit.tab.convert">🔄 Convert</span></button>
+        <button class="tool-tab"        data-tab="hydration"role="tab"><span data-i18n="toolkit.tab.hydration">💧 Hydration</span></button>
+        <button class="tool-tab"        data-tab="sos"      role="tab"><span data-i18n="toolkit.tab.sos">🆘 SOS</span></button>
+        <button class="tool-tab"        data-tab="phrases"  role="tab"><span data-i18n="toolkit.tab.phrases">💬 Phrases</span></button>
+      </div>
+
+      <div class="tool-panel active" id="tool-sun" role="tabpanel">
+        <h3 data-i18n="toolkit.sun.heading">Sunrise, sunset & moon phase</h3>
+        <div class="tool-form">
+          <label><span data-i18n="toolkit.sun.location">Location</span>
+            <select id="sunPeak"></select>
+          </label>
+          <label><span data-i18n="toolkit.sun.date">Date</span>
+            <input type="date" id="sunDate" />
+          </label>
+        </div>
+        <div id="sunResult" class="tool-result"></div>
+      </div>
+
+      <div class="tool-panel" id="tool-pace" role="tabpanel">
+        <h3 data-i18n="toolkit.pace.heading">Pace &amp; time estimate (Naismith's rule)</h3>
+        <p class="tool-help" data-i18n="toolkit.pace.help">Estimate hiking time from distance, elevation gain and your walking pace.</p>
+        <div class="tool-form">
+          <label><span data-i18n="toolkit.pace.distance">Distance (km)</span>
+            <input type="number" id="paceDist" value="10" min="0.5" max="500" step="0.5" />
+          </label>
+          <label><span data-i18n="toolkit.pace.gain">Elevation gain (m)</span>
+            <input type="number" id="paceGain" value="800" min="0" max="6000" step="50" />
+          </label>
+          <label><span data-i18n="toolkit.pace.speed">Flat speed (km/h)</span>
+            <input type="number" id="paceSpeed" value="4" min="2" max="8" step="0.5" />
+          </label>
+          <label><span data-i18n="toolkit.pace.fitness">Fitness factor</span>
+            <select id="paceFitness">
+              <option value="0.8" data-i18n="toolkit.pace.fit.high">High (faster)</option>
+              <option value="1.0" selected data-i18n="toolkit.pace.fit.normal">Average</option>
+              <option value="1.25" data-i18n="toolkit.pace.fit.low">Beginner / heavy pack</option>
+            </select>
+          </label>
+        </div>
+        <div id="paceResult" class="tool-result"></div>
+      </div>
+
+      <div class="tool-panel" id="tool-compass" role="tabpanel">
+        <h3 data-i18n="toolkit.compass.heading">Compass</h3>
+        <p class="tool-help" data-i18n="toolkit.compass.help">Mobile only. Uses your device's orientation sensors.</p>
+        <button class="btn btn-primary" id="compassStart" data-i18n="toolkit.compass.start">Enable compass</button>
+        <div id="compassUi" hidden>
+          <div class="compass-rose">
+            <svg viewBox="-100 -100 200 200" class="compass-svg" id="compassSvg">
+              <circle cx="0" cy="0" r="90" class="compass-ring"/>
+              <g id="compassMarks"></g>
+              <polygon points="0,-78 8,0 0,12 -8,0" class="compass-needle" id="compassNeedle"/>
+              <circle cx="0" cy="0" r="6" class="compass-center"/>
+            </svg>
+          </div>
+          <p class="compass-readout">
+            <strong id="compassHeading">—</strong><span data-i18n="toolkit.compass.heading_unit">°</span>
+            <em id="compassCardinal">—</em>
+          </p>
+        </div>
+        <p id="compassError" class="tool-error" hidden></p>
+      </div>
+
+      <div class="tool-panel" id="tool-convert" role="tabpanel">
+        <h3 data-i18n="toolkit.convert.heading">Unit converter</h3>
+        <div class="convert-grid">
+          <div class="convert-row">
+            <label>m → ft<input type="number" data-conv="m-ft" placeholder="m" /></label>
+            <label>ft → m<input type="number" data-conv="ft-m" placeholder="ft" /></label>
+          </div>
+          <div class="convert-row">
+            <label>°C → °F<input type="number" data-conv="c-f" placeholder="°C" /></label>
+            <label>°F → °C<input type="number" data-conv="f-c" placeholder="°F" /></label>
+          </div>
+          <div class="convert-row">
+            <label>km → mi<input type="number" data-conv="km-mi" placeholder="km" /></label>
+            <label>mi → km<input type="number" data-conv="mi-km" placeholder="mi" /></label>
+          </div>
+          <div class="convert-row">
+            <label>kg → lb<input type="number" data-conv="kg-lb" placeholder="kg" /></label>
+            <label>lb → kg<input type="number" data-conv="lb-kg" placeholder="lb" /></label>
+          </div>
+          <div class="convert-row">
+            <label>hPa → mmHg<input type="number" data-conv="hpa-mmhg" placeholder="hPa" /></label>
+            <label>mmHg → hPa<input type="number" data-conv="mmhg-hpa" placeholder="mmHg" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="tool-hydration" role="tabpanel">
+        <h3 data-i18n="toolkit.hydration.heading">Daily water &amp; calorie needs</h3>
+        <p class="tool-help" data-i18n="toolkit.hydration.help">Estimate fluid and energy requirements for a day on the trail.</p>
+        <div class="tool-form">
+          <label><span data-i18n="toolkit.hydration.weight">Body weight (kg)</span>
+            <input type="number" id="hydWeight" value="70" min="30" max="150" step="1" />
+          </label>
+          <label><span data-i18n="toolkit.hydration.hours">Hours hiking</span>
+            <input type="number" id="hydHours" value="8" min="1" max="16" step="1" />
+          </label>
+          <label><span data-i18n="toolkit.hydration.intensity">Intensity</span>
+            <select id="hydIntensity">
+              <option value="light" data-i18n="toolkit.hydration.light">Light (gentle terrain)</option>
+              <option value="moderate" selected data-i18n="toolkit.hydration.moderate">Moderate</option>
+              <option value="heavy" data-i18n="toolkit.hydration.heavy">Heavy (steep / altitude)</option>
+            </select>
+          </label>
+          <label><span data-i18n="toolkit.hydration.temp">Temperature (°C)</span>
+            <input type="number" id="hydTemp" value="20" min="-20" max="45" step="1" />
+          </label>
+        </div>
+        <div id="hydResult" class="tool-result"></div>
+      </div>
+
+      <div class="tool-panel" id="tool-sos" role="tabpanel">
+        <h3 data-i18n="toolkit.sos.heading">Distress signals &amp; emergency reference</h3>
+        <div class="sos-grid">
+          <div class="sos-card">
+            <h4 data-i18n="toolkit.sos.whistle">📯 Whistle (international)</h4>
+            <p><strong>3 short blasts</strong> — <span data-i18n="toolkit.sos.whistle.text">repeat every minute. Universal distress signal.</span></p>
+            <p><strong>6 blasts / min</strong> — <span data-i18n="toolkit.sos.whistle.alpine">Alpine distress (Europe / mountaineering).</span></p>
+          </div>
+          <div class="sos-card">
+            <h4 data-i18n="toolkit.sos.light">🔦 Light / mirror</h4>
+            <p><strong>SOS in Morse</strong> — · · · — — — · · ·<br><span data-i18n="toolkit.sos.light.text">Three short flashes, three long, three short. Pause. Repeat.</span></p>
+          </div>
+          <div class="sos-card">
+            <h4 data-i18n="toolkit.sos.ground">🛬 Ground-to-air symbols</h4>
+            <p><strong>V</strong> — <span data-i18n="toolkit.sos.ground.v">Need assistance</span></p>
+            <p><strong>X</strong> — <span data-i18n="toolkit.sos.ground.x">Need medical assistance</span></p>
+            <p><strong>→</strong> — <span data-i18n="toolkit.sos.ground.arrow">Direction of travel</span></p>
+          </div>
+          <div class="sos-card">
+            <h4 data-i18n="toolkit.sos.fire">🔥 Signal fires</h4>
+            <p data-i18n="toolkit.sos.fire.text">Three fires in a triangle (≥30 m apart) is the international ground signal for distress.</p>
+          </div>
+          <div class="sos-card sos-emergency">
+            <h4 data-i18n="toolkit.sos.numbers">📞 Emergency numbers</h4>
+            <p><strong>192</strong> — <span data-i18n="toolkit.sos.numbers.police">Police (Myanmar)</span></p>
+            <p><strong>191</strong> — <span data-i18n="toolkit.sos.numbers.ambulance">Ambulance / fire</span></p>
+            <p data-i18n="toolkit.sos.numbers.note">Mobile coverage ends past Putao. Carry a satellite messenger.</p>
+          </div>
+          <div class="sos-card">
+            <h4 data-i18n="toolkit.sos.heli">🚁 Helicopter signals</h4>
+            <p><strong>Y</strong> (<span data-i18n="toolkit.sos.heli.yes">arms up</span>) — <span data-i18n="toolkit.sos.heli.yes.text">Yes / need pickup</span></p>
+            <p><strong>N</strong> (<span data-i18n="toolkit.sos.heli.no">one arm up, one down</span>) — <span data-i18n="toolkit.sos.heli.no.text">No / do not land</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="tool-phrases" role="tabpanel">
+        <h3 data-i18n="toolkit.phrases.heading">Burmese phrases for hikers</h3>
+        <p class="tool-help" data-i18n="toolkit.phrases.help">Useful in remote villages where English is rarely spoken.</p>
+        <ul class="phrase-list" id="phraseList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <span data-i18n="site.title">Peaks of Myanmar</span></p>
+    <a href="index.html" class="back-top" data-i18n="nav.home">← Home</a>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="toolkit.js"></script>
+</body>
+</html>
